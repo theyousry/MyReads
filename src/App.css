@@ -196,3 +196,17 @@ button:active {
   text-align: center;
   font-size: 0.8em;
 }
+
+.list-books-title { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; }
+.list-books-title button { background: white; color: #205923; border: 0; border-radius: .3rem; padding: .5rem .85rem; font: inherit; cursor: pointer; }
+.search-books-bar { position: sticky; background: white; }
+.search-books-results { padding: 1rem; }
+.books-grid li { text-align: start; }
+.book-cover { width: 128px; height: 193px; }
+.book-cover img { width: 100%; height: 100%; object-fit: contain; }
+.book-authors { color: #555; }
+.book-shelf-changer:focus-within, .app :focus-visible { outline: 3px solid #be7200; outline-offset: 2px; }
+[dir="rtl"] .close-search { transform: scaleX(-1); }
+[dir="rtl"] .open-search { left: 25px; right: auto; }
+[dir="rtl"] .book-shelf-changer { left: 0; right: auto; }
+[role="alert"], [role="status"] { margin: 1rem; }

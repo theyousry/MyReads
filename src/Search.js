@@ -1,89 +1,37 @@
 import React, { Component } from 'react'
-import * as BooksAPI from './BooksAPI'
 import { Link } from 'react-router-dom'
-import PropTypes from 'prop-types'
+import * as BooksAPI from './BooksAPI'
+import { catalogQuery } from './languages'
 import Book from './Book'
 
-
-class Search extends Component {
-
-  static propTypes = {
-    books: PropTypes.array.isRequired,
-    updateShelf: PropTypes.func.isRequired
-  };
-
-    state = {
-      results: [],
-      query: '',
-      books: []
-   }
-
-   async componentDidMount() {
-    const books = await BooksAPI.getAll()
-     this.setState( { books } )
-   }
-
-     handleChange = async e => {
-       const query = e.target.value
-      this.setState( { query } )
-
-       if (query === '' || query === undefined) {
-            return this.setState({
-               results: []
-             })
-           }
-      else {
-        await BooksAPI.search(query).then(results => {
-          if(!results || results.hasOwnProperty('error')) {
-            this.setState({ results: [] })
-          } else {
-              for(let result of results){
-                result.shelf = 'none'
-                for(let book of this.state.books){
-                  if(book.id === result.id){
-                    result.shelf = book.shelf
-                  }
-                }
-              }
-            this.setState( { results } )
-           }
-      })
-     }
+export default class Search extends Component {
+  state = {query:'', results:[], status:'hint'}
+  request = 0
+  componentWillUnmount() { this.request++; clearTimeout(this.timer) }
+  search = query => {
+    clearTimeout(this.timer)
+    const id = ++this.request
+    this.setState({query, results:[], status:query.trim() ? 'loading' : 'hint'})
+    if (!query.trim()) return
+    this.timer = setTimeout(async () => {
+      try {
+        const results = await BooksAPI.search(catalogQuery(query))
+        if (id === this.request) this.setState(Array.isArray(results) && results.length
+          ? {results, status:'ready'} : {results:[], status:'noResults'})
+      } catch (_) { if (id === this.request) this.setState({status:'searchError'}) }
+    }, 200)
+  }
+  render() {
+    const {books, t, ...actions} = this.props
+    const {results, query, status} = this.state
+    const assignments = new Map(books.map(book => [book.id, book.shelf]))
+    return <main className="search-books"><div className="search-books-bar">
+      <Link className="close-search" to="/" title={t.back}>{t.back}</Link>
+      <div className="search-books-input-wrapper"><input type="search" dir="auto" aria-label={t.search}
+        placeholder={t.search} value={query} onChange={e => this.search(e.target.value)} /></div>
+    </div><div className="search-books-results">
+      {status !== 'ready' && <p role="status">{t[status]} {status === 'searchError' && <button onClick={() => this.search(query)}>{t.retry}</button>}</p>}
+      <ol className="books-grid">{results.map(book => <Book key={book.id} book={{...book,shelf:assignments.get(book.id)}} t={t} {...actions} />)}</ol>
+    </div></main>
+  }
 }
-
-    render() {
-
-      const { updateShelf } = this.props;
-      const { results } = this.state;
-
-        return (
-            <div className="search-books">
-            <div className="search-books-bar">
-              <Link className="close-search" to='/'>Close</Link>
-              <div className="search-books-input-wrapper">
-              <input type="text"
-                     placeholder="Search by title or author"
-                     value={this.state.query}
-                     onChange={this.handleChange}
-                     />
-
-              </div>
-            </div>
-            <div className="search-books-results">
-              <ol className="books-grid">
-              {results.length > 0 ? results.map(book =>
-                <Book
-                  book={book}
-                  key={book.id}
-                  updateShelf={updateShelf}
-                />
-              ) : "THERE IS NO RESULTS HERE!"
-            }
-              </ol>
-            </div>
-          </div>
-        )
-    }
-}
-
-export default Search

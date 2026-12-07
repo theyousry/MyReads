@@ -12,14 +12,19 @@ const headers = {
   'Authorization': token
 }
 
+function readResponse(response) {
+  if (!response.ok) throw new Error('Catalog request failed')
+  return response.json()
+}
+
 export const get = (bookId) =>
   fetch(`${api}/books/${bookId}`, { headers })
-    .then(res => res.json())
+    .then(readResponse)
     .then(data => data.book)
 
 export const getAll = () =>
   fetch(`${api}/books`, { headers })
-    .then(res => res.json())
+    .then(readResponse)
     .then(data => data.books)
 
 export const update = (book, shelf) =>
@@ -30,7 +35,7 @@ export const update = (book, shelf) =>
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ shelf })
-  }).then(res => res.json())
+  }).then(readResponse)
 
 export const search = (query) =>
   fetch(`${api}/search`, {
@@ -40,5 +45,5 @@ export const search = (query) =>
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ query })
-  }).then(res => res.json())
+  }).then(readResponse)
     .then(data => data.books)
