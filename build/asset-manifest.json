@@ -1,10 +1,10 @@
 {
-  "main.css": "/static/css/main.b0bc6fbc.chunk.css",
-  "main.js": "/static/js/main.4a6ba942.chunk.js",
-  "static/js/1.b5761be1.chunk.js": "/static/js/1.b5761be1.chunk.js",
+  "main.css": "/static/css/main.75d2a389.chunk.css",
+  "main.js": "/static/js/main.f1e66af1.chunk.js",
+  "static/js/1.65056bfe.chunk.js": "/static/js/1.65056bfe.chunk.js",
   "runtime~main.js": "/static/js/runtime~main.229c360f.js",
-  "static/media/App.css": "/static/media/arrow-back.3687aa98.svg",
+  "static/media/App.css": "/static/media/add.bb9363b8.svg",
   "index.html": "/index.html",
-  "precache-manifest.95ba9e7771d4550ae85fbb129012e2c5.js": "/precache-manifest.95ba9e7771d4550ae85fbb129012e2c5.js",
+  "precache-manifest.4c2cf96a93a888dffca9e41747461758.js": "/precache-manifest.4c2cf96a93a888dffca9e41747461758.js",
   "service-worker.js": "/service-worker.js"
 }

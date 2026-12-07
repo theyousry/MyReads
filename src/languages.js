@@ -1,6 +1,7 @@
 export const shelves = ['currentlyReading', 'wantToRead', 'read']
 export const copy = {
   en: {
+    addBook:'Add my own book', editBook:'Edit book', bookName:'Book title', cover:'Cover image', description:'Description', note:'Personal note', rating:'My rating', unrated:'Not rated', shelf:'Shelf', save:'Save book', cancel:'Cancel', localOnly:'Personal books are saved in this browser.', imageError:'This image could not be opened. Try a JPG or PNG.', titleError:'Enter a book title.', storageError:'Could not save this book. Check your browser storage.', removeBook:'Delete this personal book and its notes?',
     name: 'MyReads', currentlyReading: 'Currently reading', wantToRead: 'Want to read', read: 'Read',
     none: 'Remove from shelves', move: 'Move to shelf', add: 'Find a book', back: 'Back to my shelves',
     search: 'Search the catalog', hint: 'Try art, programming, or travel.', loading: 'Loading…',
@@ -9,6 +10,7 @@ export const copy = {
     saveError: 'Your shelf change could not be saved.', retry: 'Try again', missing: 'Page not found'
   },
   ar: {
+    addBook:'إضافة كتابي الخاص', editBook:'تعديل الكتاب', bookName:'اسم الكتاب', cover:'صورة الغلاف', description:'الوصف', note:'ملاحظتي الشخصية', rating:'تقييمي', unrated:'بدون تقييم', shelf:'الرف', save:'حفظ الكتاب', cancel:'إلغاء', localOnly:'تُحفظ كتبك الشخصية في هذا المتصفح.', imageError:'تعذّر فتح الصورة. جرّب صورة JPG أو PNG.', titleError:'أدخل اسم الكتاب.', storageError:'تعذّر حفظ الكتاب. تحقق من مساحة التخزين في المتصفح.', removeBook:'هل تريد حذف هذا الكتاب الشخصي وملاحظاته؟',
     name: 'مكتبتي', currentlyReading: 'أقرأ الآن', wantToRead: 'أريد قراءته', read: 'قرأته',
     none: 'إزالة من الرفوف', move: 'نقل إلى رف', add: 'ابحث عن كتاب', back: 'العودة إلى مكتبتي',
     search: 'ابحث في فهرس الكتب', hint: 'جرّب الفن أو البرمجة أو السفر.', loading: 'جارٍ التحميل…',

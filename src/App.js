@@ -2,6 +2,7 @@ import React, { Component } from 'react'
 import { Link, Route, Switch } from 'react-router-dom'
 import * as BooksAPI from './BooksAPI'
 import { copy } from './languages'
+import PersonalBook, { readPersonalBooks, persistBook } from './PersonalBook'
 import Search from './Search'
 import Main from './Main'
 import './App.css'
@@ -15,7 +16,7 @@ function initialLanguage() {
 }
 
 export default class BooksApp extends Component {
-  state = { books: [], language: initialLanguage(), status: 'loading', pending: {}, saveError: false }
+  state = { personal: readPersonalBooks(), editor: null, books: [], language: initialLanguage(), status: 'loading', pending: {}, saveError: false }
   componentDidMount() { this.applyLanguage(); this.load() }
   componentDidUpdate(_, previous) {
     if (previous.language !== this.state.language) this.applyLanguage()
@@ -35,7 +36,16 @@ export default class BooksApp extends Component {
       this.setState({books, status:'ready'})
     } catch (_) { this.setState({status:'loadError'}) }
   }
+  savePersonal = book => {
+    persistBook(book)
+    this.setState({personal:readPersonalBooks(), editor:null, saveError:false})
+  }
   updateShelf = async (book, shelf) => {
+    if (book.personal) {
+      if (shelf === 'none' && !window.confirm(copy[this.state.language].removeBook)) return
+      try { this.savePersonal({...book,shelf}) } catch (_) { this.setState({saveError:true}) }
+      return
+    }
     this.setState(s => ({pending:{...s.pending, [book.id]:true}, saveError:false}))
     try {
       await BooksAPI.update(book, shelf)
@@ -55,7 +65,9 @@ export default class BooksApp extends Component {
       {saveError && <p role="alert">{t.saveError}</p>}
       {status === 'loadError' && <p role="alert">{t.loadError} <button onClick={this.load}>{t.retry}</button></p>}
       <Switch>
-        <Route exact path="/" render={() => <Main {...props} status={status} />} />
+        <Route exact path="/" render={() => this.state.editor
+          ? <PersonalBook book={this.state.editor} t={t} save={this.savePersonal} cancel={() => this.setState({editor:null})} />
+          : <Main {...props} books={books.concat(this.state.personal)} status={status} edit={book => this.setState({editor:book})} />} />
         <Route exact path="/search" render={() => <Search {...props} />} />
         <Route render={() => <main><h2>{t.missing}</h2><Link to="/">{t.back}</Link></main>} />
       </Switch>

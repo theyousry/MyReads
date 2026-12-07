@@ -210,3 +210,14 @@ button:active {
 [dir="rtl"] .open-search { left: 25px; right: auto; }
 [dir="rtl"] .book-shelf-changer { left: 0; right: auto; }
 [role="alert"], [role="status"] { margin: 1rem; }
+
+.add-personal, .personal-form button, .personal-details button { cursor:pointer; padding:.55rem 1rem; border:1px solid #286a31; border-radius:.35rem; color:#205923; background:white; font:inherit; }
+.add-personal { margin:1rem; }
+.personal-form { max-width:32rem; margin:1.5rem auto; padding:0 1rem; display:grid; gap:1rem; }
+.personal-form h2 { margin:0; }
+.personal-form label { display:grid; gap:.25rem; font-weight:600; }
+.personal-form input, .personal-form textarea, .personal-form select { max-width:100%; padding:.55rem; border:1px solid #777; border-radius:.35rem; font:inherit; }
+.personal-form button:first-child { color:white; background:#286a31; }
+.cover-preview { max-width:100px; max-height:140px; }
+.personal-details { overflow-wrap:anywhere; font-size:.88rem; }
+.personal-details p { white-space:pre-wrap; }
